@@ -1,201 +1,391 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Week 2 - Advanced PHP</title>
-</head>
-<body>
-
-<h1>Week 2 - Advanced PHP</h1>
-<p>Full Stack Web Development - Week 2 Tutorial</p>
-
 <?php
 
-// EXERCISE 1: Indexed Array
-
-echo "<h2>Exercise 1: Indexed Array</h2>";
-
-$categories = ["Laptops", "Phones", "Accessories", "Audio"];
-
-foreach ($categories as $category) {
-    echo $category . "<br>";
-}
+// Load functions.php
+require_once 'functions.php';
+require_once 'functions.php';
 
 
-// EXERCISE 2: Associative Array
+// TASK 2: Store learning resources in a PHP array
 
-echo "<h2>Exercise 2: Associative Array</h2>";
+$featuredCourses = [
 
-$product = [
-    "name" => "Wireless Mouse",
-    "price" => 850,
-    "stock" => 12
+    [
+        "title" => "HTML",
+        "description" => "HTML is used to create the structure of websites.",
+        "image" => "https://images.unsplash.com/photo-1516321318423-f06f85e504b3",
+        "alt" => "Computer learning",
+        "link" => "https://www.w3schools.com/html/",
+        "category" => [
+            "Name" => "Web Development",
+            "Level" => "Beginner",
+            "Length" => "6 weeks"
+        ]
+    ],
+
+    [
+        "title" => "CSS",
+        "description" => "CSS is used to style and design websites.",
+        "image" => "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600",
+        "alt" => "Web design",
+        "link" => "https://www.w3schools.com/css/",
+        "category" => [
+            "Name" => "Web Design",
+            "Level" => "Beginner",
+            "Length" => "4 weeks"
+        ]
+    ],
+
+    [
+        "title" => "Programming",
+        "description" => "Learn programming and understand how computers work.",
+        "image" => "https://images.unsplash.com/photo-1515879218367-8466d910aaa4",
+        "alt" => "Programming code",
+        "link" => "https://www.w3schools.com/python/",
+        "category" => [
+            "Name" => "Programming",
+            "Level" => "Intermediate",
+            "Length" => "5 weeks"
+        ]
+    ]
+
 ];
 
-echo "Name: " . $product["name"] . "<br>";
-echo "Price: Rs. " . $product["price"] . "<br>";
-echo "Stock: " . $product["stock"] . "<br>";
+
+// TASK 3: Use built-in array functions
+
+// 3.1 Filter beginner courses
+$beginnerCourses = getCoursesByLevel(
+    $featuredCourses,
+    "Beginner"
+);
 
 
-// EXERCISE 3: Multi-dimensional Array
-
-echo "<h2>Exercise 3: Product Catalogue</h2>";
-
-$products = [
-    ["id"=>101, "name"=>"Wireless Mouse", "category"=>"Accessories", "price"=>850, "stock"=>12],
-    ["id"=>102, "name"=>"USB-C Cable", "category"=>"Accessories", "price"=>350, "stock"=>25],
-    ["id"=>103, "name"=>"Laptop", "category"=>"Laptops", "price"=>75000, "stock"=>5],
-    ["id"=>104, "name"=>"Smartphone", "category"=>"Phones", "price"=>45000, "stock"=>8],
-    ["id"=>105, "name"=>"Headphones", "category"=>"Audio", "price"=>1200, "stock"=>0]
-];
-
-echo "Five products added successfully.<br>";
+// 3.2 Generate course summaries
+$courseSummaries = getCourseSummaries(
+    $featuredCourses
+);
 
 
-// EXERCISE 4: Display Products Using Foreach
-
-echo "<h2>Exercise 4: Product List</h2>";
-
-foreach ($products as $item) {
-    echo "Name: " . $item["name"] . "<br>";
-    echo "Category: " . $item["category"] . "<br>";
-    echo "Price: Rs. " . $item["price"] . "<br>";
-    echo "Stock: " . $item["stock"] . "<br><br>";
-}
-
-
-// EXERCISE 5: array_filter Price Greater Than 500
-
-echo "<h2>Exercise 5: Products Above Rs. 500</h2>";
-
-$expensiveProducts = array_filter($products, function($item) {
-    return $item["price"] > 500;
-});
-
-foreach ($expensiveProducts as $item) {
-    echo $item["name"] . " - Rs. " . $item["price"] . "<br>";
-}
-
-
-// EXERCISE 6: Products With Stock Below 10
-
-echo "<h2>Exercise 6: Stock Below 10</h2>";
-
-$lowStock = array_filter($products, function($item) {
-    return $item["stock"] < 10;
-});
-
-foreach ($lowStock as $item) {
-    echo $item["name"] . " - Stock: " . $item["stock"] . "<br>";
-}
-
-
-// EXERCISE 7: array_map Product Names
-
-echo "<h2>Exercise 7: Product Names</h2>";
-
-$productNames = array_map(function($item) {
-    return $item["name"];
-}, $products);
-
-foreach ($productNames as $name) {
-    echo $name . "<br>";
-}
-
-
-// EXERCISE 8: Product Display Strings
-
-echo "<h2>Exercise 8: Product Display Strings</h2>";
-
-$productDisplay = array_map(function($item) {
-    return $item["name"] . " - Rs. " . $item["price"];
-}, $products);
-
-foreach ($productDisplay as $display) {
-    echo $display . "<br>";
-}
-
-
-// EXERCISE 9: Calculate Total Stock Value
-
-echo "<h2>Exercise 9: Total Stock Value</h2>";
-
-$totalValue = array_reduce($products, function($total, $item) {
-    return $total + ($item["price"] * $item["stock"]);
-}, 0);
-
-echo "Total Stock Value: Rs. " . $totalValue . "<br>";
-
-
-// EXERCISE 10: Count Products In Stock
-
-echo "<h2>Exercise 10: Products In Stock</h2>";
-
-$inStockCount = array_reduce($products, function($count, $item) {
-    return $count + ($item["stock"] > 0 ? 1 : 0);
-}, 0);
-
-echo "Products in stock: " . $inStockCount . "<br>";
-
-
-// EXERCISE 11: Reverse Product Catalogue
-
-echo "<h2>Exercise 11: Reversed Catalogue</h2>";
-
-$reversedProducts = array_reverse($products);
-
-foreach ($reversedProducts as $item) {
-    echo $item["name"] . "<br>";
-}
-
-echo "Original catalogue remains unchanged.<br>";
-
-
-// EXERCISE 12: formatPrice Function
-
-echo "<h2>Exercise 12: Format Price</h2>";
-
-function formatPrice($price) {
-    return "Rs. " . $price;
-}
-
-foreach ($products as $item) {
-    echo $item["name"] . " - " . formatPrice($item["price"]) . "<br>";
-}
-
-
-// EXERCISE 13: Products Under Price
-
-echo "<h2>Exercise 13: Products Under Rs. 1000</h2>";
-
-function getProductsUnderPrice($products, $maxPrice) {
-    return array_filter($products, function($item) use ($maxPrice) {
-        return $item["price"] <= $maxPrice;
-    });
-}
-
-$affordableProducts = getProductsUnderPrice($products, 1000);
-
-foreach ($affordableProducts as $item) {
-    echo $item["name"] . " - " . formatPrice($item["price"]) . "<br>";
-}
-
-
-// EXERCISE 14: Functions in Same Index File
-// Normally these functions would be moved to functions.php.
-// Here they remain in index.php as requested.
-
-echo "<h2>Exercise 14: Functions Working Successfully</h2>";
-
-echo formatPrice(850) . "<br>";
-
-$testProducts = getProductsUnderPrice($products, 1000);
-
-echo "Products under Rs. 1000: " . count($testProducts);
+// 3.3 Calculate total study time
+$totalWeeks = getTotalWeeks($featuredCourses);
 
 ?>
 
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Learning Hub</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+
+        <h1>Student Learning Hub</h1>
+
+        <p>Learn, Explore and Grow</p>
+
+    </header>
+
+
+    <!-- Navigation -->
+    <nav>
+
+        <a href="#home">Home</a>
+
+        <a href="#resources">Resources</a>
+
+        <a href="#gallery">Gallery</a>
+
+        <a href="#media">Media</a>
+
+        <a href="#beginner">Beginner Courses</a>
+
+    </nav>
+
+
+    <main>
+
+        <!-- Home -->
+        <section id="home">
+
+            <h2>Welcome to Student Learning Hub</h2>
+
+            <p>
+                Explore useful learning resources, improve your skills
+                and discover something new every day.
+            </p>
+
+            <figure>
+
+                <img class="main-image"
+                     src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f"
+                     alt="Students studying together">
+
+                <figcaption>
+                    Learn together and grow together.
+                </figcaption>
+
+            </figure>
+
+        </section>
+
+
+        <!-- TASK 2: Display all courses using foreach -->
+        <section id="resources">
+
+            <h2>Learning Resources</h2>
+
+            <p>Explore these resources to improve your knowledge.</p>
+
+            <div class="resource-container">
+
+                <?php foreach ($featuredCourses as $course): ?>
+
+                    <article class="card">
+
+                        <img
+                            src="<?= htmlspecialchars($course['image']) ?>"
+                            alt="<?= htmlspecialchars($course['alt']) ?>"
+                        >
+
+                        <h3>
+                            <?= htmlspecialchars($course['title']) ?>
+                        </h3>
+
+                        <p>
+                            <?= htmlspecialchars($course['description']) ?>
+                        </p>
+
+                        <p>
+                            Category:
+                            <?= htmlspecialchars($course['category']['Name']) ?>
+                        </p>
+
+                        <p>
+                            Level:
+                            <?= htmlspecialchars($course['category']['Level']) ?>
+                        </p>
+
+                        <p>
+                            Duration:
+                            <?= htmlspecialchars(formatDuration((int) $course['category']['Length'])) ?>
+                        </p>
+
+                        <a href="<?= htmlspecialchars($course['link']) ?>"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            Learn <?= htmlspecialchars($course['title']) ?>
+
+                        </a>
+
+                    </article>
+
+                <?php endforeach; ?>
+
+            </div>
+
+        </section>
+
+
+        <!-- TASK 3.1: Beginner Courses -->
+        <section id="beginner">
+
+            <h2>Beginner Courses</h2>
+
+            <p>Courses suitable for students who are just starting.</p>
+
+            <div class="resource-container">
+
+                <?php foreach ($beginnerCourses as $course): ?>
+
+                    <article class="card">
+
+                        <img
+                            src="<?= htmlspecialchars($course['image']) ?>"
+                            alt="<?= htmlspecialchars($course['alt']) ?>"
+                        >
+
+                        <h3>
+                            <?= htmlspecialchars($course['title']) ?>
+                        </h3>
+
+                        <p>
+                            <?= htmlspecialchars($course['description']) ?>
+                        </p>
+
+                        <p>
+                            Level:
+                            <?= htmlspecialchars($course['category']['Level']) ?>
+                        </p>
+
+                    </article>
+
+                <?php endforeach; ?>
+
+            </div>
+
+        </section>
+
+
+        <!-- TASK 3.2: Course at a Glance -->
+        <section id="course-summary">
+
+            <h2>Course at a Glance</h2>
+
+            <ul>
+
+                <?php foreach ($courseSummaries as $summary): ?>
+
+                    <li>
+                        <?= htmlspecialchars($summary) ?>
+                    </li>
+
+                <?php endforeach; ?>
+
+            </ul>
+
+        </section>
+
+
+        <!-- TASK 3.3: Total Study Time -->
+        <section id="study-time">
+
+            <h2>Total Study Time</h2>
+
+            <p>
+                Total study time:
+
+                <strong>
+                    <?= $totalWeeks ?> weeks
+                </strong>
+            </p>
+
+        </section>
+
+
+        <!-- Image Gallery -->
+        <section id="gallery">
+
+            <h2>Learning Gallery</h2>
+
+            <p>Explore images related to technology and learning.</p>
+
+            <div class="gallery">
+
+                <figure>
+
+                    <img
+                        src="https://images.unsplash.com/photo-1498050108023-c5249f4df085"
+                        alt="Laptop and web development"
+                    >
+
+                    <figcaption>Web Development</figcaption>
+
+                </figure>
+
+
+                <figure>
+
+                    <img
+                        src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3"
+                        alt="Computer technology"
+                    >
+
+                    <figcaption>Technology</figcaption>
+
+                </figure>
+
+
+                <figure>
+
+                    <img
+                        src="https://images.unsplash.com/photo-1521737711867-e3b97375f902"
+                        alt="People learning together"
+                    >
+
+                    <figcaption>Team Learning</figcaption>
+
+                </figure>
+
+            </div>
+
+        </section>
+
+
+        <!-- Video and Audio -->
+        <section id="media">
+
+            <h2>Learning Media</h2>
+
+            <p>Watch a video and listen to audio.</p>
+
+            <h3>Educational Video</h3>
+
+            <video controls width="100%">
+
+                <source
+                    src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
+                    type="video/mp4"
+                >
+
+                Your browser does not support video.
+
+            </video>
+
+
+            <h3>Educational Audio</h3>
+
+            <audio controls>
+
+                <source
+                    src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
+                    type="audio/mpeg"
+                >
+
+                Your browser does not support audio.
+
+            </audio>
+
+        </section>
+
+
+        <!-- Study Tip -->
+        <aside>
+
+            <h2>Study Tip</h2>
+
+            <p>
+                Make a study schedule, practise regularly and take breaks
+                to help you learn better.
+            </p>
+
+        </aside>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <p>Student Learning Hub | 2026</p>
+
+        <p>Created by a Computer Science Student</p>
+
+    </footer>
+
 </body>
+
 </html>

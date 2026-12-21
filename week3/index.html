@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week 3 Workshop</title>
+<style>
+  body { font-family: Arial, sans-serif; max-width: 800px; margin: 30px auto; padding: 0 15px; }
+  pre { background: #f2f2f2; color: #000; padding: 10px; overflow-x: auto; }
+</style>
+</head>
+<body>
+<h1>Week 3 Workshop - Database</h1>
+
+<h2>Tables and keys</h2>
+<ul>
+  <li>Categories: CategoryID (PK), CategoryName</li>
+  <li>Courses: CourseID (PK), CourseName, CourseLevel, DurationWeeks, CategoryID (FK)</li>
+  <li>Resources: ResourceID (PK), Title, ResourceURL, CourseID (FK)</li>
+</ul>
+
+<h2>Create tables</h2>
+<pre>CREATE TABLE Categories (
+    CategoryID INT AUTO_INCREMENT PRIMARY KEY,
+    CategoryName VARCHAR(100) NOT NULL
+);
+
+CREATE TABLE Courses (
+    CourseID INT AUTO_INCREMENT PRIMARY KEY,
+    CourseName VARCHAR(100) NOT NULL,
+    CourseLevel VARCHAR(20) NOT NULL,
+    DurationWeeks INT NOT NULL,
+    CategoryID INT NOT NULL,
+    FOREIGN KEY (CategoryID) REFERENCES Categories(CategoryID)
+);
+
+CREATE TABLE Resources (
+    ResourceID INT AUTO_INCREMENT PRIMARY KEY,
+    Title VARCHAR(150) NOT NULL,
+    ResourceURL VARCHAR(255) NOT NULL,
+    CourseID INT NOT NULL,
+    FOREIGN KEY (CourseID) REFERENCES Courses(CourseID)
+);</pre>
+
+<h2>Insert data</h2>
+<pre>INSERT INTO Categories (CategoryName) VALUES
+('Web Development'), ('Web Design'), ('Programming');
+
+INSERT INTO Courses (CourseName, CourseLevel, DurationWeeks, CategoryID) VALUES
+('HTML', 'Beginner', 6, 1),
+('CSS', 'Beginner', 4, 2),
+('Programming', 'Intermediate', 5, 3),
+('JavaScript', 'Intermediate', 6, 1);
+
+INSERT INTO Resources (Title, ResourceURL, CourseID) VALUES
+('W3Schools HTML Tutorial', 'https://www.w3schools.com/html/', 1),
+('HTML Cheat Sheet', 'https://www.w3schools.com/html/html_examples.asp', 1),
+('W3Schools CSS Tutorial', 'https://www.w3schools.com/css/', 2),
+('Python Tutorial', 'https://www.w3schools.com/python/', 3);</pre>
+
+<h2>Select</h2>
+<pre>SELECT * FROM Categories;
+SELECT * FROM Courses;
+SELECT * FROM Resources;</pre>
+
+<h2>Inner join</h2>
+<pre>SELECT r.Title, c.CourseName
+FROM Resources r
+INNER JOIN Courses c ON r.CourseID = c.CourseID;</pre>
+
+<h2>Left join</h2>
+<pre>SELECT c.CourseName, r.Title
+FROM Courses c
+LEFT JOIN Resources r ON c.CourseID = r.CourseID;</pre>
+
+<h2>View</h2>
+<pre>CREATE VIEW course_resources AS
+SELECT c.CourseName, r.Title
+FROM Courses c
+INNER JOIN Resources r ON c.CourseID = r.CourseID;
+
+SELECT * FROM course_resources;</pre>
+
+<h2>Group by</h2>
+<pre>SELECT c.CourseName, COUNT(r.ResourceID) AS ResourceCount
+FROM Courses c
+LEFT JOIN Resources r ON r.CourseID = c.CourseID
+GROUP BY c.CourseID, c.CourseName;</pre>
+
+<h2>CTE</h2>
+<pre>WITH ResourceCounts AS (
+    SELECT CourseID, COUNT(*) AS ResourceCount
+    FROM Resources
+    GROUP BY CourseID
+)
+SELECT c.CourseName, rc.ResourceCount
+FROM Courses c
+INNER JOIN ResourceCounts rc ON rc.CourseID = c.CourseID;</pre>
+</body>
+</html>
